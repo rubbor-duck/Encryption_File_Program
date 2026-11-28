@@ -18,6 +18,7 @@ C#, System.Security.Cryptography library, System.IO library
 
 - [Geeks For Geeks](https://www.geeksforgeeks.org/c-sharp/how-to-read-and-write-a-text-file-in-c-sharp/)
 - [CSharp-Coder](https://www.csharp-coder.com/2026/06/encryption-in-c-aes-rsa-hashing.html)
+- [C Sharp-Corner](https://www.c-sharpcorner.com/article/encrypting-and-decrypting-files-using-net-core)
 
 # Future Work
 
