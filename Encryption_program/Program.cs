@@ -10,12 +10,14 @@ int option = -1;
 
 Keys privateKeys = new Keys();
 
+// Keys are stored in Keys.cs for security
 string aesKey = privateKeys.aesKey;
 string aesIV = privateKeys.aesIV;
 
 string originalText = "";
 string encryptedAES = "";
 
+// Folder address. Needed so that the program knows where to look.
 const string projectFolder = @"C:\Users\nelso\Documents\College\Fall 2026\CSE 310\Encryption_File_Program\Encryption_program";
 
 while (option != 0)
@@ -54,6 +56,7 @@ while (option != 0)
                 encryptedAES = Encrypt(originalText, aesKey, aesIV);
                 Console.WriteLine($"\n AES Encrypted:\n {encryptedAES}");
 
+                // Used a while (true) because it was the easiest way to implement a loop in case the destination file could not be found.
                 while (true)
                 {
                     Console.WriteLine("\nWhat File do you want to write to?");
@@ -96,7 +99,8 @@ while (option != 0)
 
                 string decryptedAES = Decrypt(encryptedAES, aesKey, aesIV);
                 Console.WriteLine($"\n AES Decrypted\n {decryptedAES}");
-
+                
+                // Used a while (true) because it was the easiest way to implement a loop in case the destination file could not be found.
                  while (true)
                 {
                     Console.WriteLine("\nWhat File do you want to write to?");
@@ -198,6 +202,7 @@ string Encrypt(string plainText, string key, string iv)
     using (var sw = new StreamWriter(cs))
         sw.Write(plainText);
 
+    // Back to string because it is easier to handle a string than an array
     return Convert.ToBase64String(ms.ToArray());
 }
 
@@ -220,6 +225,7 @@ string ReadFile(string fileLocation)
 {
     Console.WriteLine($"Reading from {fileLocation}");
 
+    // Choose ReadAllText because it is easier to manage a string than an array with streamreader
     string contents = File.ReadAllText(fileLocation);
 
     return contents;
@@ -229,5 +235,6 @@ void WriteToFile(string fileLocation, string contents)
 {
     Console.WriteLine($"Writing to {fileLocation}");
 
+    // Same as ReadAllText, works the same as WriteAllLines and is easier to work with
     File.WriteAllText(fileLocation, contents);
 }
