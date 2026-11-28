@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Encryption_program")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5e68f6282f3c641666a94e7a5df3048310c3d176")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b78696a2171160f184b1958ca13f0560301c13d")]
 [assembly: System.Reflection.AssemblyProductAttribute("Encryption_program")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Encryption_program")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

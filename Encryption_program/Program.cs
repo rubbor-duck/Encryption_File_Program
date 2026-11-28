@@ -6,12 +6,12 @@ using System.Reflection;
 using System;
 using System.IO;
 
-/*  TODO: Add a way to retry inputing a destination file location after encryption/decrytpion
-*/
-
 int option = -1;
-string aesKey = "1234567890123456";
-string aesIV = "6543210987654321";
+
+Keys privateKeys = new Keys();
+
+string aesKey = privateKeys.aesKey;
+string aesIV = privateKeys.aesIV;
 
 string originalText = "";
 string encryptedAES = "";
@@ -54,21 +54,27 @@ while (option != 0)
                 encryptedAES = Encrypt(originalText, aesKey, aesIV);
                 Console.WriteLine($"\n AES Encrypted:\n {encryptedAES}");
 
-
-                Console.WriteLine("\nWhat File do you want to write to?");
-                Console.Write("Selection: ");
-
-                string encryptedFileLocation = Console.ReadLine();
-
-                if (File.Exists(Path.Combine(projectFolder, encryptedFileLocation)))
+                while (true)
                 {
-                    WriteToFile(Path.Combine(projectFolder, "test_encrypted.txt"), encryptedAES);
+                    Console.WriteLine("\nWhat File do you want to write to?");
+                    Console.Write("Selection: ");
+
+                    string encryptedFileLocation = Console.ReadLine();
+
+                
+                    if (File.Exists(Path.Combine(projectFolder, encryptedFileLocation)))
+                    {
+                        WriteToFile(Path.Combine(projectFolder, "test_encrypted.txt"), encryptedAES);
+                        break;
+                    }
+
+                    else
+                    {
+                        Console.WriteLine("\nError: Encrypted file Does Not Exist");
+                        Console.WriteLine("Please try again");
+                    }
                 }
 
-                else
-                {
-                    Console.WriteLine("Error: Encrypted file Does Not Exist");
-                }
             }
 
             else
@@ -91,19 +97,24 @@ while (option != 0)
                 string decryptedAES = Decrypt(encryptedAES, aesKey, aesIV);
                 Console.WriteLine($"\n AES Decrypted\n {decryptedAES}");
 
-                Console.WriteLine("\nWhat File do you want to write to?");
-                Console.Write("Selection: ");
-
-                string decryptedFileLocation = Console.ReadLine();
-
-                if (File.Exists(Path.Combine(projectFolder, decryptedFileLocation)))
+                 while (true)
                 {
-                    WriteToFile(Path.Combine(projectFolder,"test_decrypted.txt"), decryptedAES);
-                }
+                    Console.WriteLine("\nWhat File do you want to write to?");
+                    Console.Write("Selection: ");
 
-                else
-                {
-                    Console.WriteLine("Error: Decrypted file does not exist");
+                    string decryptedFileLocation = Console.ReadLine();
+
+                    if (File.Exists(Path.Combine(projectFolder, decryptedFileLocation)))
+                    {
+                        WriteToFile(Path.Combine(projectFolder,"test_decrypted.txt"), decryptedAES);
+                        break;
+                    }
+
+                    else
+                    {
+                        Console.WriteLine("\nError: Decrypted file does not exist");
+                        Console.WriteLine("Please try again");
+                    }
                 }
             }
 
@@ -121,31 +132,37 @@ while (option != 0)
 
         Console.WriteLine("What two files do you want to compare?\n");
 
+        while (true){
         Console.Write("File 1: ");
         filePath1 = Console.ReadLine();
 
         if (File.Exists(Path.Combine(projectFolder, filePath1)))
             {
                 file1 = ReadFile(Path.Combine(projectFolder, filePath1));
+                break;
             }
 
         else
             {
                 Console.WriteLine("Error: File does not exist");
             }
-    
+        }
+
+        while (true){
         Console.Write("\nFile 2: ");
         filePath2 = Console.ReadLine();
 
         if (File.Exists(Path.Combine(projectFolder, filePath2)))
             {
                 file2 = ReadFile(Path.Combine(projectFolder, filePath2));
+                break;
             }
 
         else
             {
                 Console.WriteLine("Error: File does not exist");
             }
+        }
 
         if (file1 == file2)
             {
@@ -156,6 +173,7 @@ while (option != 0)
             {
                 Console.WriteLine("\nThe files contain different data");
             }
+        
         break;
 
     case 0:
